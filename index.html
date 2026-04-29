@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tanuki — Restaurante Japonés</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <div class="logo">TANUKI<span>.</span></div>
+  <div class="nav-links">
+    <a onclick="goTo('about')">Nosotros</a>
+    <a onclick="goTo('menu')">Carta</a>
+    <a onclick="goTo('reservas')">Reservas</a>
+    <a onclick="goTo('contacto')">Contacto</a>
+  </div>
+  <button class="hamburger" id="ham" onclick="toggleMenu()" aria-label="Menú">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu">
+  <a onclick="goTo('about');toggleMenu()">Nosotros</a>
+  <a onclick="goTo('menu');toggleMenu()">Carta</a>
+  <a onclick="goTo('reservas');toggleMenu()">Reservas</a>
+  <a onclick="goTo('contacto');toggleMenu()">Contacto</a>
+</div>
+
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-jp">狸</div>
+  <div class="hero-content">
+    <p class="hero-sub">Restaurante Japonés · Benidorm</p>
+    <h1>TANUKI</h1>
+    <p class="hero-desc">Una experiencia culinaria japonesa auténtica en el corazón de la Costa Blanca.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="goTo('reservas')">Reservar mesa</button>
+      <button class="btn-outline" onclick="goTo('menu')">Ver carta</button>
+    </div>
+  </div>
+  <div class="scroll-line"></div>
+</section>
+
+<section class="about" id="about">
+  <div class="about-grid">
+    <div class="about-text">
+      <p class="section-label">Nuestra historia</p>
+      <h2 class="section-title">Tradición japonesa, alma mediterránea</h2>
+      <p>Desde 2018, Tanuki ofrece una cocina japonesa fiel a sus raíces: ingredientes frescos, técnicas centenarias y una atención al detalle que convierte cada plato en una experiencia.</p>
+      <p>Nuestro chef Kenji Mori trae consigo 20 años de experiencia en Tokio y Osaka, traducidos en una carta que honra lo auténtico sin renunciar a los mejores productos locales.</p>
+    </div>
+    <div>
+      <div class="about-visual">
+        <div class="about-box ab1">🍱</div>
+        <div class="about-box ab2 about-stat"><div class="about-stat-num">7</div><div class="about-stat-label">Años</div></div>
+        <div class="about-box ab3 about-stat"><div class="about-stat-num">48</div><div class="about-stat-label">Platos</div></div>
+        <div class="about-box ab4">🍶</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="menu-section" id="menu">
+  <p class="section-label" style="text-align:center;">Lo mejor de Japón</p>
+  <h2 class="section-title" style="text-align:center;">Nuestra Carta</h2>
+  <div class="menu-tabs">
+    <button class="tab active" onclick="showMenu('entrantes',this)">Entrantes</button>
+    <button class="tab" onclick="showMenu('sushi',this)">Sushi & Sashimi</button>
+    <button class="tab" onclick="showMenu('principales',this)">Principales</button>
+    <button class="tab" onclick="showMenu('postres',this)">Postres</button>
+    <button class="tab" onclick="showMenu('bebidas',this)">Bebidas</button>
+  </div>
+  <div class="menu-grid" id="menu-content"></div>
+</section>
+
+<section class="reservas" id="reservas">
+  <div class="reservas-inner">
+    <p class="section-label">¿Nos visitas?</p>
+    <h2 class="section-title">Haz tu reserva</h2>
+    <p class="reservas-desc">Reserva tu mesa en menos de un minuto. Te confirmamos por WhatsApp en menos de 2 horas.</p>
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Nombre completo</label>
+        <input type="text" id="res-nombre" placeholder="Tu nombre">
+      </div>
+      <div class="form-group">
+        <label>Teléfono</label>
+        <input type="tel" id="res-tel" placeholder="+34 600 000 000">
+      </div>
+      <div class="form-group">
+        <label>Fecha</label>
+        <input type="date" id="res-fecha">
+      </div>
+      <div class="form-group">
+        <label>Hora</label>
+        <select id="res-hora">
+          <option>13:00</option><option>13:30</option><option>14:00</option>
+          <option>14:30</option><option>20:00</option><option>20:30</option>
+          <option>21:00</option><option>21:30</option><option>22:00</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Número de personas</label>
+        <select id="res-personas">
+          <option>1 persona</option><option>2 personas</option><option>3 personas</option>
+          <option>4 personas</option><option>5 personas</option><option>6+ personas</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Ocasión especial</label>
+        <select id="res-ocasion">
+          <option>Ninguna</option><option>Cumpleaños</option><option>Aniversario</option>
+          <option>Cena de empresa</option><option>Otra</option>
+        </select>
+      </div>
+      <div class="form-group full">
+        <label>Alergias o peticiones especiales</label>
+        <textarea id="res-notas" placeholder="Vegetariano, sin gluten, silla para bebé..."></textarea>
+      </div>
+    </div>
+    <button class="btn-primary form-submit" onclick="enviarReserva()">Confirmar reserva</button>
+    <div class="success-msg" id="success-msg">✓ &nbsp; Reserva recibida. Te confirmamos en menos de 2 horas por WhatsApp.</div>
+  </div>
+</section>
+
+<section class="contacto" id="contacto">
+  <p class="section-label" style="text-align:center;">Encuéntranos</p>
+  <h2 class="section-title" style="text-align:center;">Contacto</h2>
+  <div class="contacto-grid">
+    <div class="contact-info">
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div><h4>Dirección</h4><p>Calle Gambo 12, Benidorm<br>03503, Alicante</p></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🕐</div>
+        <div><h4>Horario</h4><p>Martes a domingo<br>13:00 – 15:30 · 20:00 – 23:00<br><span class="closed-note">Lunes cerrado</span></p></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div><h4>Teléfono & WhatsApp</h4><p>+34 965 000 000</p></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">✉</div>
+        <div><h4>Email</h4><p>hola@tanuki-benidorm.es</p></div>
+      </div>
+    </div>
+    <div class="map-placeholder">
+      <div class="map-grid"></div>
+      <div class="map-pin">
+        <div class="map-pin-dot"></div>
+        <p>Tanuki · Benidorm</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 <span>TANUKI</span> Restaurante Japonés · Benidorm · Todos los derechos reservados</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
